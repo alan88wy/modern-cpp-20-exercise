@@ -10,7 +10,6 @@ if /I not "%~x1"==".cpp" (
 )
 set "SOURCE=%~1"
 set "OUTPUT=%~dpn1.exe"
-
 call "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\VsDevCmd.bat"
 if not defined VCToolsInstallDir (
     echo VCToolsInstallDir was not set.

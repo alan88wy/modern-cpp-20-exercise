@@ -35,6 +35,29 @@ int main()
 
     v = { 5,2,6,19,3,66,3,2};
 
+    std::sort(v.begin(), v.end());
+
+    for (auto i : v)
+    {
+        std::cout << i << " ";
+    }
+
+    std::cout << "\n";
+
+    v.push_back(100);
+    v.push_back(200);
+
+    std::cout << "Total number of elements : " << v.size() << "\n";
+
+    std::sort(v.begin(), v.end());
+
+    for (auto i : v)
+    {
+        std::cout << i << " ";
+    }
+
+    std::cout << "\n";
+    
     std::sort(v.begin(), v.end(), std::greater());
 
     std::cout << "Sort (Reverse): ";

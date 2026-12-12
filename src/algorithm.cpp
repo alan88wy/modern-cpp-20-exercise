@@ -141,5 +141,19 @@ int main()
 
     std::cout << "\n";
 
+    std::cout << "v double each element : ";
+
+    for (auto& i : v)
+    {
+        i *= 2;
+    }
+
+    for (auto i : v)   // can do this too to ensure no changes for element (auto const& i : v)
+    {
+        std::cout << i << " ";
+    }
+
+    std::cout << "\n";
+
     return 0;
 }

@@ -134,10 +134,16 @@ int main()
 
     std::cout << "v after deleting no 2 from the list : ";
 
-    for (auto i : v)
+    for (auto i : v)  
     {
         std::cout << i << " ";
     }
+
+    // The above can be done this way too
+    // for (i = 0; i < v.size(); i++)
+    // {
+    //     std::cout << v[i] << " ";
+    // }
 
     std::cout << "\n";
 
@@ -148,7 +154,7 @@ int main()
         i *= 2;
     }
 
-    for (auto i : v)   // can do this too to ensure no changes for element (auto const& i : v)
+    for (auto const& i : v)   // This ensure value is not modified and also avoids copying the value
     {
         std::cout << i << " ";
     }

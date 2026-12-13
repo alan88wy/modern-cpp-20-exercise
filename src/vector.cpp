@@ -10,10 +10,10 @@ int main()
 
     cout << "Using Indexing\n";
 
-    int row_size = vect.size();    
+    size_t row_size = vect.size();    
     for (int i = 0; i < row_size; i++)
     {
-        int col_size = vect[i].size();
+        size_t col_size = vect[i].size();
 
         for (int j = 0; j < col_size; j++)
         {

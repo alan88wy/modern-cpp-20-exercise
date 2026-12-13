@@ -21,7 +21,7 @@ const unsigned int blue_mask { 0x0000FF00 };
 const unsigned int alpha_mask { 0x000000FF };
 
 
-int main(int argc, char  **argv) {
+int main() {
 
     unsigned short int data {0b11111110};
 
@@ -69,6 +69,8 @@ int main(int argc, char  **argv) {
     cout << "Shift Operator" << endl;
     cout << "============== " << endl;
     cout << endl;
+
+    std::cout << "3 << 1 = " << std::bitset<8>(3)<< " << 1 = " << std::bitset<8>(3 << 1) << " = " << (3 << 1) << std::endl;
 
     int i = 5 << 2;
 
@@ -162,27 +164,27 @@ int main(int argc, char  **argv) {
     // Set bit position
 
     cout << setw(COLUMN_WIDTH) << "var1 : " << setw(COLUMN_WIDTH) << bitset<8>(var1) << endl;
-    cout << setw(COLUMN_WIDTH) << "Mask (Bit 2) : " << setw(COLUMN_WIDTH) << bitset<8>(mask_bit_2) << endl;
+    cout << setw(COLUMN_WIDTH) << "Mask (Bit 2) : " << setw(COLUMN_WIDTH) << bitset<8>(static_cast<unsigned char>(mask_bit_2)) << endl;
     cout << setw(COLUMN_WIDTH) << "Result (!= mask) : " << setw(COLUMN_WIDTH) << bitset<8>(var1 |= mask_bit_2) << endl;
 
-    cout << setw(COLUMN_WIDTH) << "Mask (Bit 3) : " << setw(COLUMN_WIDTH) << bitset<8>(mask_bit_3) << endl;
+    cout << setw(COLUMN_WIDTH) << "Mask (Bit 3) : " << setw(COLUMN_WIDTH) << bitset<8>(static_cast<unsigned char>(mask_bit_3)) << endl;
     cout << setw(COLUMN_WIDTH) << "Result (!= mask) : " << setw(COLUMN_WIDTH) << bitset<8>(var1 |= mask_bit_3) << endl;
 
     // Reset bit position
 
-    cout << setw(COLUMN_WIDTH) << "Mask (Bit 0) : " << setw(COLUMN_WIDTH) << bitset<8>(~mask_bit_0) << endl;
+    cout << setw(COLUMN_WIDTH) << "Mask (Bit 0) : " << setw(COLUMN_WIDTH) << bitset<8>(static_cast<unsigned char>(~mask_bit_0)) << endl;
     cout << setw(COLUMN_WIDTH) << "Result (&=(~mask)) : " << setw(COLUMN_WIDTH) << bitset<8>(var1 &= (~mask_bit_0)) << endl;
 
-    cout << setw(COLUMN_WIDTH) << "Mask (Bit 5) : " << setw(COLUMN_WIDTH) << bitset<8>(~mask_bit_5) << endl;
+    cout << setw(COLUMN_WIDTH) << "Mask (Bit 5) : " << setw(COLUMN_WIDTH) << bitset<8>(static_cast<unsigned char>(~mask_bit_5)) << endl;
     cout << setw(COLUMN_WIDTH) << "Result (&=(~mask)) : " << setw(COLUMN_WIDTH) << bitset<8>(var1 &= (~mask_bit_5)) << endl;
 
     // Reset multiple bits
 
-    cout << setw(COLUMN_WIDTH) << "Mask (Bit 0,2, 6) : " << setw(COLUMN_WIDTH) << bitset<8>(~(mask_bit_0 | mask_bit_2 | mask_bit_6)) << endl;
+    cout << setw(COLUMN_WIDTH) << "Mask (Bit 0,2, 6) : " << setw(COLUMN_WIDTH) << bitset<8>(static_cast<unsigned char>(~(mask_bit_0 | mask_bit_2 | mask_bit_6))) << endl;
     cout << setw(COLUMN_WIDTH) << "Result (&=(~mask)) : " << setw(COLUMN_WIDTH) << bitset<8>(var1 &= ~(mask_bit_0 | mask_bit_2 | mask_bit_6)) << endl;
 
     // Set all bits
-    cout << setw(COLUMN_WIDTH) << "Mask  : " << setw(COLUMN_WIDTH) << bitset<8>(mask_bit_0 | mask_bit_1 | mask_bit_2 | mask_bit_3 | mask_bit_4 | mask_bit_5 | mask_bit_6 | mask_bit_7) << endl;
+    cout << setw(COLUMN_WIDTH) << "Mask  : " << setw(COLUMN_WIDTH) << bitset<8>(static_cast<unsigned char>(mask_bit_0 | mask_bit_1 | mask_bit_2 | mask_bit_3 | mask_bit_4 | mask_bit_5 | mask_bit_6 | mask_bit_7)) << endl;
     cout << setw(COLUMN_WIDTH) << "Result (|=mask)) : " << setw(COLUMN_WIDTH) << bitset<8>(var1 |= (mask_bit_0 | mask_bit_1 | mask_bit_2 | mask_bit_3 | mask_bit_4 | mask_bit_5 | mask_bit_6 | mask_bit_7)) << endl;
 
 
@@ -190,12 +192,12 @@ int main(int argc, char  **argv) {
     // first we check if bit 5 is true by using &
     // Then we move the bit to the right 5 position to push it to the end and we get either 0 or 1 depending on whether pos 5 is 0 or 1
     cout << setw(COLUMN_WIDTH) << "var1 : " << setw(COLUMN_WIDTH) << bitset<8>(var1) << endl;
-    cout << setw(COLUMN_WIDTH) << "Mask (Bit 5) : " << setw(COLUMN_WIDTH) << bitset<8>(mask_bit_5) << endl;
+    cout << setw(COLUMN_WIDTH) << "Mask (Bit 5) : " << setw(COLUMN_WIDTH) << bitset<8>(static_cast<unsigned char>(mask_bit_5)) << endl;
     cout << boolalpha;
     // cout << setw(COLUMN_WIDTH) << "Result ((& mask) >> 5) : " << setw(COLUMN_WIDTH) << bitset<8>((var1 & mask_bit_5) >> 5) << endl;
     cout << setw(COLUMN_WIDTH) << "Result ((& mask) >> 5) : " << setw(COLUMN_WIDTH) << static_cast<bool>((var1 & mask_bit_5) >> 5) << endl;
     // position 2
-    cout << setw(COLUMN_WIDTH) << "Mask (Bit 2) : " << setw(COLUMN_WIDTH) << bitset<8>(mask_bit_2) << endl;
+    cout << setw(COLUMN_WIDTH) << "Mask (Bit 2) : " << setw(COLUMN_WIDTH) << bitset<8>(static_cast<unsigned char>(mask_bit_2))   << endl;
     // cout << setw(COLUMN_WIDTH) << "Result ((& mask) >> 1) : " << setw(COLUMN_WIDTH) << bitset<8>((var1 & mask_bit_2) >> 2) << endl;
     cout << setw(COLUMN_WIDTH) << "Result ((& mask) >> 2) : " << setw(COLUMN_WIDTH) << static_cast<bool>((var1 & mask_bit_2) >> 2) << endl;
 

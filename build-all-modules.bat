@@ -1,3 +1,7 @@
+@REM  This is meant to be in root directory of a C++ projects and assume source file is in src diretory. 
+@REM It will compile the source file and any module interface files in the same directory as the source file. 
+@REM The output executable will be placed in the same directory as the source file.
+
 @echo off
 setlocal
 call "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Auxiliary/BuildVsDevCmd.bat"

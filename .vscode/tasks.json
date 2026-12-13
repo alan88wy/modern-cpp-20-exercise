@@ -12,18 +12,18 @@
         {
             "label": "Build with GCC16 Modules",
             "type": "shell",
-            "command": "C:/Users/alan/scoop/apps/mingw/current/bin/g++.exe",
+            "command": "cmd.exe",
             "args": [
-                "-std=c++23",
-                "-fmodules-ts",
-                "${file}",
-                "-lstdc++exp",
-                "-o",
-                "${fileDirname}/${fileBasenameNoExtension}.exe"
+                "/c",
+                "call",
+                "${workspaceFolder}/build-gcc.bat",
+                "${file}"
             ],
-            "options": { "cwd": "${fileDirname}" },
-            "group": { "kind": "build", "isDefault": false },
-            "problemMatcher": ["$gcc"]
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
         },
         {
             "label": "Build std module",
@@ -46,8 +46,26 @@
             "problemMatcher": ["$msCompile"],
             "group": {
                 "kind": "build",
-                "isDefault": true
+                "isDefault": false
             }
+        },
+        {
+            "label": "Build & Run with MSVC",
+            "type": "shell",
+            "dependsOn": "Build application with MSVC",
+            "command": "cmd.exe",
+            "args": [
+                "/c",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
         }
     ]
 }

@@ -2,17 +2,16 @@
   "configurations": [
     {
       "name": "windows-gcc-x64",
-      "compilerPath": "C:/Users/alan/scoop/apps/mingw/current/bin/gcc.exe",
-      "cStandard": "${default}",
-      "cppStandard": "${default}",
+      "compilerPath": "C:/Users/alan/scoop/apps/mingw/current/bin/g++.exe",
+      "cStandard": "c17",
+      "cppStandard": "c++23",
       "intelliSenseMode": "windows-gcc-x64",
       "includePath": [
         "${workspaceFolder}/**"
       ]
     },
-     {
+    {
       "name": "MSVC",
-      "compilerPath": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe",
       "compilerArgs": [
         "/std:c++latest"
       ],

@@ -70,15 +70,15 @@ int main() {
     cout << "============== " << endl;
     cout << endl;
 
-    std::cout << "3 << 1 = " << std::bitset<8>(3)<< " << 1 = " << std::bitset<8>(3 << 1) << " = " << (3 << 1) << std::endl;
+    std::cout << "3 << 1 = " << std::bitset<8>(3)<< " << 1 = " << std::bitset<8>(3 << 1) << " = " << dec << (3 << 1) << std::endl;
 
-    int i = 5 << 2;
+    int i = 5;
 
-    std::cout << "5 << 2 -> " << dec << i << "\n";
+    std::cout << "5 << 2 -> " << std::bitset<8>(i) << " << 2 = " << std::bitset<8>(i << 2) << " = " << dec << (i << 2) << "\n";
 
-    i = 5 >> 1;
+    // i = 5;
 
-    std::cout << "5 >> 1 -> " << dec << i << "\n";
+    std::cout << "5 >> 1 = " << std::bitset<8>(i) << " >> 1 = " << std::bitset<8>(i >> 1) << " = " << dec << (i >> 1) << std::endl;
 
 
     data = static_cast<unsigned short int>(data >> 1);  // Right shift one bit

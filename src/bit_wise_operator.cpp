@@ -125,9 +125,9 @@ int main() {
     cout << endl;
 
      // XOR
-    cout << setw(COLUMN_WIDTH) << "Bitwise OR : " << endl;
+    cout << setw(COLUMN_WIDTH) << "Bitwise XOR : " << endl;
     // cout << endl;
-    cout << setw(COLUMN_WIDTH) << "v1 ^ v2 : " << setw(COLUMN_WIDTH) << bitset<8>(v1 ^ v2) << endl;
+    cout << setw(COLUMN_WIDTH) << "v1 ^ v2 : " << std::bitset<8>(v1) << " ^ " << std::bitset<8>(v2) << " = " << std::bitset<8>(v1 ^ v2) << " = " << dec << (v1 ^ v2) << endl;
     cout << endl;
 
     // Compound Bitwise and Assignment Operators : >>=, <<=, !=, &=, ^=
